@@ -10,7 +10,11 @@ Rather than functioning as an over-arching framework which touches all aspects o
 
 Although the seed project lays out some general blueprints, it's not the goal or intention of Fulcrum to dictate the specific architecture of either the web UI or the server-side system. In this sense, it can be seen to act as something like an anti-corruption layer (DDD) or service facade (PEAA) between the internal architecture of your server and of your client app, allowing each to be designed in the manner most appropriate to its circumstances.
 
-## Commands
+## Commands & Handlers
+
+For every feature in an application which involves modifying it's state, or data, there is a corresponding command which encapsulates that modification and captures validation information, such as required fields, value ranges, and so on. These commands are represented as C# classes and validation is applied by using the System.Data.Annotations attributes. 
+
+Command handlers can designed one-per-class or they can be grouped logically into classes. Currently, more than one handler can be registered for a given command and they will be processed in serial, in a non-deterministic order. This is subject to change in future releases. Commands do not return values directly, but each command has a corresponding publication record which tracks its progress, and command handlers can associate calls to named queries, including parameters, with these records, allowing the UI to publish a command, poll for its completion, and then execute the supplied queries to see the command's effect.
 
 ## Queries
 
