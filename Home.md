@@ -12,11 +12,13 @@ Although the seed project lays out some general blueprints, it's not the goal or
 
 ## Commands & Handlers
 
-For every feature in an application which involves modifying it's state, or data, there is a corresponding command which encapsulates that modification and captures validation information, such as required fields, value ranges, and so on. These commands are represented as C# classes and validation is applied by using the System.Data.Annotations attributes. 
+For every feature in an application which involves modifying it's state, or data, there is a corresponding command which encapsulates that modification and captures validation information, such as required fields, value ranges, and so on. These commands are represented as C# classes and validation is applied by using the System.Data.Annotations attributes.  Commands do not return values directly, but each command has a corresponding publication record which tracks its progress, and command handlers can associate a reference to a query along with a set of parameters with these records, allowing the UI to publish a command, poll for its completion, and then execute the supplied queries to see the command's effect.
 
-Command handlers can designed one-per-class or they can be grouped logically into classes. Currently, more than one handler can be registered for a given command and they will be processed in serial, in a non-deterministic order. This is subject to change in future releases. Commands do not return values directly, but each command has a corresponding publication record which tracks its progress, and command handlers can associate calls to named queries, including parameters, with these records, allowing the UI to publish a command, poll for its completion, and then execute the supplied queries to see the command's effect.
+Command handlers can designed one-per-class or they can be grouped logically into classes. Currently, more than one handler can be registered for a given command and they will be processed in serial, in a non-deterministic order. This is subject to change in future releases. Command handlers interact with the core of the system. For example, a command handler might pass some of its parameters to one domain service call and the other parameters to a second service. Another app might have command handlers which interact with aggregate roots. Handlers are similar to controllers in the MVC pattern in that they serve primarily as intermediaries between the UI and the core system, providing the developer an opportunity to transform inbound parameters, obtain additional data where necessary, and perform any required validation prior to invoking the core system.
 
 ## Queries
+
+As commands modify the application's state, queries return it. A query consists of a C# class with one or more public method with one or more parameters. Similarly to command handlers, Fulcrum doesn't mandate any particular implementation approach for the queries themselves. They can use Entity Framework, Dapper, neo4j, redis, or anything for which a C# provider can be found.
 
 ## Command API
 
